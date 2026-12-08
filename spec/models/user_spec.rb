@@ -23,7 +23,7 @@ RSpec.describe User, type: :model do
       expect(user.errors[:display_name]).to include("can't be blank")
     end
 
-    it "is the maximum character limit" do
+    it "is valid at exactly 50 characters" do
       user = build_user(display_name: "a" * 50)
       expect(user).to be_valid
     end
@@ -32,6 +32,12 @@ RSpec.describe User, type: :model do
       user = build_user(display_name: "a" * 51)
       expect(user).to be_invalid
       expect(user.errors[:display_name]).to include("is too long (maximum is 50 characters)")
+    end
+
+    it "is valid with the same display name as another user" do
+      build_user(display_name: "Aki").save!
+      second_user = build_user(display_name: "Aki", email: "aki2@example.com")
+      expect(second_user).to be_valid
     end
   end
 end
