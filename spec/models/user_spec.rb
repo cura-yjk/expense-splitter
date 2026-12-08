@@ -22,5 +22,10 @@ RSpec.describe User, type: :model do
       expect(user).to be_invalid
       expect(user.errors[:display_name]).to include("can't be blank")
     end
+
+    it "is too long (maximum is 50 characters)" do
+      user = build_user(display_name: "a" * 51)
+      expect(user).to be_invalid
+    end
   end
 end
